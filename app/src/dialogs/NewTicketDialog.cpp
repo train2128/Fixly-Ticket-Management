@@ -453,7 +453,8 @@ void NewTicketDialog::addLine(const QString& description, double price)
     remove->setStyleSheet("QPushButton{background:transparent;border:none;padding:2px;min-height:0;min-width:0;}");
     h->addWidget(desc, 1);
     h->addWidget(priceEdit);
-    h->addWidget(remove);
+    // Centred, so the small button's fixed height doesn't limit the row and clip the text.
+    h->addWidget(remove, 0, Qt::AlignVCenter);
     m_lines->insertWidget(m_lines->count() - 1, row);
     Animations::rowIn(row);
     m_rows.append({row, desc, priceEdit});
