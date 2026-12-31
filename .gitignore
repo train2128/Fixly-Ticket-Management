@@ -1,0 +1,8 @@
+/build/
+/build-*/
+/dist/
+/packaging/appimagetool
+*.user
+*.AppImage
+.vscode/
+.idea/

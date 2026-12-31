@@ -1,0 +1,36 @@
+<RCC>
+    <qresource prefix="/styles">
+        <file>styles/app_styles_dark.qss</file>
+        <file>styles/app_styles_light.qss</file>
+        <file>styles/app_styles_font_small.qss</file>
+        <file>styles/app_styles_font_medium.qss</file>
+        <file>styles/app_styles_font_large.qss</file>
+        <file>styles/fixly_dark.qss</file>
+        <file>styles/fixly_light.qss</file>
+    </qresource>
+    <qresource prefix="/Assets">
+        <file alias="images/Assets/chevron_down_dark.png">Assets/chevron_down_dark.png</file>
+        <file alias="images/Assets/chevron_down_light.png">Assets/chevron_down_light.png</file>
+        <file alias="images/Assets/combo_chevron_down_dark.png">Assets/combo_chevron_down_dark.png</file>
+        <file alias="images/Assets/combo_chevron_down_light.png">Assets/combo_chevron_down_light.png</file>
+        <file alias="images/Assets/combo_chevron_up_dark.png">Assets/combo_chevron_up_dark.png</file>
+        <file alias="images/Assets/combo_chevron_up_light.png">Assets/combo_chevron_up_light.png</file>
+        <file alias="images/Assets/date_calendar_dark.png">Assets/date_calendar_dark.png</file>
+        <file alias="images/Assets/date_calendar_light.png">Assets/date_calendar_light.png</file>
+        <file alias="images/Assets/delete.png">Assets/delete.png</file>
+        <file alias="images/Assets/delete_black.png">Assets/delete_black.png</file>
+        <file alias="images/Assets/logout.png">Assets/logout.png</file>
+        <file alias="images/Assets/logout_black.png">Assets/logout_black.png</file>
+        <file alias="images/Assets/notification.png">Assets/notification.png</file>
+        <file alias="images/Assets/notification_active.png">Assets/notification_active.png</file>
+        <file alias="images/Assets/notification_black.png">Assets/notification_black.png</file>
+        <file alias="images/Assets/spin_minus_dark.png">Assets/spin_minus_dark.png</file>
+        <file alias="images/Assets/spin_minus_light.png">Assets/spin_minus_light.png</file>
+        <file alias="images/Assets/spin_plus_dark.png">Assets/spin_plus_dark.png</file>
+        <file alias="images/Assets/spin_plus_light.png">Assets/spin_plus_light.png</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file alias="icon_colored.png">../../resources/icons/icon_colored.png</file>
+        <file alias="icon_white.png">../../resources/icons/icon_white.png</file>
+    </qresource>
+</RCC>

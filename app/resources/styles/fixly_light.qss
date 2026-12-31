@@ -1,0 +1,71 @@
+/* ============================================
+   Fixly additions on top of the POSBox theme (LIGHT)
+   ============================================ */
+QWidget#ticketsSeg { border-radius: 17px; }
+QListView[uiList="true"] { background: transparent; border: none; outline: 0; }
+QScrollArea[uiScroll="true"] { background: transparent; border: none; }
+QScrollArea[uiScroll="true"] > QWidget > QWidget { background: transparent; }
+QWidget#pageRoot { background: transparent; }
+
+QMenu {
+    background-color: #FDFAF1;
+    border: 1px solid rgba(120, 90, 50, 0.22);
+    border-radius: 12px;
+    padding: 6px;
+    color: #40331F;
+}
+QMenu::item { padding: 7px 18px 7px 12px; border-radius: 8px; background: transparent; }
+QMenu::item:selected { background-color: rgba(200, 137, 74, 0.22); }
+QMenu::item:disabled { color: #9B8E76; }
+QMenu::separator { height: 1px; background: rgba(120, 90, 50, 0.16); margin: 5px 8px; }
+QMenu::icon { padding-left: 6px; }
+
+QToolTip {
+    background-color: #FDFAF1;
+    color: #40331F;
+    border: 1px solid rgba(120, 90, 50, 0.22);
+    border-radius: 8px;
+    padding: 5px 8px;
+}
+
+QPlainTextEdit, QTextEdit#fixlyText {
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(120, 90, 50, 0.22);
+    border-radius: 14px;
+    color: #40331F;
+    padding: 6px 10px;
+    selection-background-color: #C8894A;
+}
+QPlainTextEdit:focus, QTextEdit#fixlyText:focus { border: 1px solid #C8894A; }
+
+/* Price field inside a repair row */
+QLineEdit#linePrice { min-height: 0; padding: 3px 8px; border-radius: 12px; }
+QLineEdit#ghostEdit { background: transparent; border: none; padding: 4px 2px; min-height: 0; }
+QLineEdit#ghostEdit:focus { border: none; }
+
+/* Clickable status pill */
+QPushButton#statusButton { padding: 0; border: none; background: transparent; min-height: 0; }
+
+/* Photo thumbnails */
+QPushButton#photoThumb {
+    background-color: rgba(255, 255, 255, 0.50);
+    border: 1px solid rgba(120, 90, 50, 0.22);
+    border-radius: 12px;
+    padding: 0;
+    min-height: 0;
+}
+QPushButton#photoThumb:hover { border: 1px solid #C8894A; }
+
+/* Board columns */
+QScrollArea#boardScroll, QScrollArea#boardScroll > QWidget > QWidget { background: transparent; border: none; }
+QFrame[dropTarget="true"] { border: 1.5px dashed #C8894A; background-color: rgba(200, 137, 74, 0.14); }
+
+/* Icon choice buttons (device type icons) */
+QPushButton#iconChoice {
+    background-color: rgba(255, 255, 255, 0.50);
+    border: 1px solid rgba(120, 90, 50, 0.20);
+    border-radius: 12px;
+    padding: 0;
+    min-height: 0;
+}
+QPushButton#iconChoice:checked { background-color: rgba(200, 137, 74, 0.22); border: 1.5px solid #C8894A; }
