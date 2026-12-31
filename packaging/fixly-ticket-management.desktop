@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Fixly - Ticket Management
+GenericName=Repair tickets
+Comment=Repair-ticket manager for small repair shops. Works on one computer, no server needed
+Exec=fixly
+Icon=fixly-ticket-management
+Categories=Office;Utility;
+Keywords=repair;tickets;workshop;phone;shop;
+Terminal=false

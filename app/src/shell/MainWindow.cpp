@@ -43,7 +43,7 @@ MainWindow* MainWindow::instance() { return g_window; }
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
 {
     g_window = this;
-    setWindowTitle(QString("Fixly %1 · %2").arg(FIXLY_VERSION, App::get().setting("shop_name", "Repair desk")));
+    setWindowTitle(QString("Fixly - Ticket Management · %1").arg(App::get().setting("shop_name", "Repair desk")));
     setWindowIcon(QIcon(":/icons/icon_colored.png"));
     setMinimumSize(1100, 640);
     resize(1360, 820);
@@ -92,7 +92,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
             Toast::show(this, summary, "Just now", "blue", "refresh");
     });
     connect(&App::get(), &App::configChanged, this, [this]() {
-        setWindowTitle(QString("Fixly %1 · %2").arg(FIXLY_VERSION, App::get().setting("shop_name", "Repair desk")));
+        setWindowTitle(QString("Fixly - Ticket Management · %1").arg(App::get().setting("shop_name", "Repair desk")));
     });
 
     // Notifications: the badge, and a toast for each new one.
@@ -152,8 +152,12 @@ QWidget* MainWindow::buildSidebar()
     logo->setFixedSize(34, 34);
     brand->addWidget(logo);
     auto* names = W::column(0);
-    names->addWidget(W::role("Fixly", "brand"));
-    names->addWidget(W::muted(QString("Repair desk · v%1").arg(FIXLY_VERSION), 10));
+    auto* title = W::row(5);
+    title->addWidget(W::role("Fixly", "brand"));
+    title->addWidget(W::muted(QString("v%1").arg(FIXLY_VERSION), 9), 0, Qt::AlignBottom);
+    title->addStretch();
+    names->addLayout(title);
+    names->addWidget(W::muted("Ticket Management", 9));
     brand->addLayout(names, 1);
     // The bell: everything that needs attention, from every page.
     auto* bellBox = new QWidget;
@@ -335,7 +339,7 @@ void MainWindow::updateConnection()
     Api* api = App::get().api();
     const bool online = api->online();
     m_dot->setStyleSheet(QString("background-color:%1;border-radius:4px;").arg(Tones::fg(online ? "green" : "red").name()));
-    m_connection->setText(online ? QString("Offline · saved on this computer") : QString("The database can't be opened"));
+    m_connection->setText(online ? QString("Saved on this computer") : QString("The database can't be opened"));
     m_connection->setToolTip(api->databasePath());
 }
 

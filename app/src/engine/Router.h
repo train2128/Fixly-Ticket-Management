@@ -12,7 +12,7 @@
 #include <functional>
 
 // The request and answer the engine's routes work with. In the server these
-// travel over HTTP; in Fixly Offline the app calls the routes directly.
+// travel over HTTP; in Fixly - Ticket Management the app calls the routes directly.
 struct HttpRequest {
     QString method;
     QString path;

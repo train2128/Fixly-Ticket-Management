@@ -133,7 +133,7 @@ void Engine::on(Router& http, const QString& method, const QString& path, Access
 void Engine::registerRoutes(Router& http)
 {
     http.route("GET", "/healthz", [this](HttpRequest&) {
-        return HttpResponse::json(QJsonObject{{"status", "ok"}, {"service", "fixly-offline"},
+        return HttpResponse::json(QJsonObject{{"status", "ok"}, {"service", "fixly-ticket-management"},
                                               {"version", FIXLY_VERSION}, {"api", 2}, {"time", Db::now()}});
     });
     authRoutes(http);

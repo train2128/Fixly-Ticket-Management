@@ -26,7 +26,13 @@ QString Api::dataDir()
 {
     // FIXLY_DATA_DIR lets you keep the database somewhere else (a USB stick, a synced folder).
     const QString custom = qEnvironmentVariable("FIXLY_DATA_DIR");
-    return custom.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) : custom;
+    if (!custom.isEmpty()) return custom;
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    // 1.0.0 was first published as "Fixly Offline": move its folder over once.
+    const QString old = QDir::cleanPath(dir + "/../Fixly Offline");
+    if (!QDir(dir).exists() && QDir(old).exists())
+        QDir().rename(old, dir);
+    return dir;
 }
 
 QString Api::databasePath() const { return m_db->path(); }

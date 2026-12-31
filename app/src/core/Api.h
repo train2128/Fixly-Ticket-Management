@@ -21,7 +21,7 @@ struct Reply {
     QString error() const;
 };
 
-// Everything the pages ask for. Fixly Offline answers on this computer: the
+// Everything the pages ask for. Fixly answers on this computer: the
 // same routes as fixly-server, run in-process on a local SQLite file.
 // Callbacks still run later on the main thread, and only while `context` is
 // alive, so the pages work exactly as they did with the server.

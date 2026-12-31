@@ -1,7 +1,7 @@
 // Runs a whole repair through the built-in engine, the way the pages do:
 // client, ticket, repair lines, stages, a call, a note, a photo, payment,
 // pickup, notifications, reports, search and a backup.
-// Usage: FIXLY_DATA_DIR=<empty folder> ./fixly-offline-smoke
+// Usage: FIXLY_DATA_DIR=<empty folder> ./fixly-smoke
 #include "Api.h"
 
 #include <QCoreApplication>
@@ -39,7 +39,7 @@ void check(bool ok, const QString& what, const Reply& r = {})
 int main(int argc, char* argv[])
 {
     QCoreApplication app(argc, argv);
-    QCoreApplication::setApplicationName("Fixly Offline Smoke");
+    QCoreApplication::setApplicationName("Fixly Smoke");
     api = new Api;
     int events = 0;
     QObject::connect(api, &Api::liveEvent, [&](const QJsonObject&) { ++events; });

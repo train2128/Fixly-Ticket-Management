@@ -2,26 +2,26 @@
 
 <img src="resources/icons/icon_colored.png" alt="Fixly" width="112">
 
-# Fixly Offline
+# Fixly - Ticket Management
 
 **A repair-ticket manager for small repair shops. It runs on one computer and needs no server, no account and no internet.**
 
-[![Latest release](https://img.shields.io/github/v/release/train2128/Fixly-Offline?label=download&color=2ea44f)](https://github.com/train2128/Fixly-Offline/releases/latest)
-[![Linux](https://img.shields.io/badge/Linux-AppImage%20%7C%20tar.gz-1793D1?logo=linux&logoColor=white)](https://github.com/train2128/Fixly-Offline/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/train2128/Fixly-Ticket-Management?label=download&color=2ea44f)](https://github.com/train2128/Fixly-Ticket-Management/releases/latest)
+[![Linux](https://img.shields.io/badge/Linux-AppImage%20%7C%20tar.gz-1793D1?logo=linux&logoColor=white)](https://github.com/train2128/Fixly-Ticket-Management/releases/latest)
 [![Windows](https://img.shields.io/badge/Windows-coming%20soon-lightgrey?logo=windows&logoColor=white)](#windows)
 [![Qt 6](https://img.shields.io/badge/Qt-6-41CD52?logo=qt&logoColor=white)](https://www.qt.io/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 <a href="https://buymeacoffee.com/cheriff"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20Fixly-FFDD00?logo=buymeacoffee&logoColor=black&style=for-the-badge" alt="Buy me a coffee"></a>
 
-<img src="docs/screenshots/tickets.png" alt="Fixly Offline: the ticket list" width="900">
+<img src="docs/screenshots/tickets.png" alt="Fixly - Ticket Management: the ticket list" width="900">
 
 </div>
 
 ---
 
 Fixly follows every device from the moment a client hands it over until they pick it up. It keeps the history of
-every client and device, reminds you who to call, and prints tags and repair reports. Fixly Offline is the
+every client and device, reminds you who to call, and prints tags and repair reports. This is the
 standalone edition: everything is saved in one SQLite file on your computer. Nothing is sent anywhere.
 
 ## Features
@@ -71,22 +71,22 @@ standalone edition: everything is saved in one SQLite file on your computer. Not
 
 ## Download
 
-Get the latest version from the **[Releases page](https://github.com/train2128/Fixly-Offline/releases/latest)**.
+Get the latest version from the **[Releases page](https://github.com/train2128/Fixly-Ticket-Management/releases/latest)**.
 
 ### Linux
 
 **AppImage** (one file, nothing to install):
 
 ```bash
-chmod +x Fixly-Offline-*-x86_64.AppImage
-./Fixly-Offline-*-x86_64.AppImage
+chmod +x Fixly-Ticket-Management-*-x86_64.AppImage
+./Fixly-Ticket-Management-*-x86_64.AppImage
 ```
 
 **tar.gz** (if your system can't run AppImages):
 
 ```bash
-tar -xzf Fixly-Offline-*-linux-x86_64.tar.gz
-./Fixly-Offline-*/fixly-offline
+tar -xzf Fixly-Ticket-Management-*-linux-x86_64.tar.gz
+./Fixly-Ticket-Management-*/fixly
 ```
 
 Both bundle the Qt libraries they need. They run on 64-bit (x86_64) distributions with glibc 2.38 or newer,
@@ -110,7 +110,7 @@ Everything is in one folder:
 
 | System | Folder |
 |---|---|
-| Linux | `~/.local/share/Fixly/Fixly Offline/` |
+| Linux | `~/.local/share/Fixly/Ticket Management/` |
 
 - `fixly.db` is the database. `backups/` holds the automatic copies. You can open the folder from **Settings → Data & backups**.
 - **To restore a backup:** close Fixly, then copy a file from `backups/` over `fixly.db`.
@@ -118,7 +118,7 @@ Everything is in one folder:
 - **To keep the data somewhere else** (a USB stick, a synced folder), start Fixly with `FIXLY_DATA_DIR`:
 
   ```bash
-  FIXLY_DATA_DIR=/media/usb/fixly ./Fixly-Offline-*-x86_64.AppImage
+  FIXLY_DATA_DIR=/media/usb/fixly ./Fixly-Ticket-Management-*-x86_64.AppImage
   ```
 
 Only one copy of Fixly should use the same folder at a time.
@@ -131,11 +131,11 @@ You need CMake 3.16+, a C++17 compiler and Qt 6 (Widgets, Sql and PrintSupport).
 # Debian / Ubuntu
 sudo apt install build-essential cmake qt6-base-dev
 
-git clone https://github.com/train2128/Fixly-Offline.git
-cd Fixly-Offline
+git clone https://github.com/train2128/Fixly-Ticket-Management.git
+cd Fixly-Ticket-Management
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
-./build/bin/fixly-offline
+./build/bin/fixly
 ```
 
 `ctest --test-dir build` runs the smoke test: a whole repair, from receiving the device to pickup, through the
@@ -143,7 +143,7 @@ built-in engine. `packaging/make-linux-release.sh` builds the AppImage and tar.g
 
 ### How it's built
 
-Fixly Offline comes from Fixly, a client–server app. Its server's code runs inside the app here
+This app comes from Fixly, a client–server app. Its server's code runs inside the app here
 (`app/src/engine/`): the same routes and rules, answered on this computer instead of over the network.
 
 ```
@@ -163,7 +163,7 @@ Fixly is free. If it saves your shop some time, you can buy me a coffee ☕
 
 <a href="https://buymeacoffee.com/cheriff"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=cheriff&button_colour=FFDD00&font_colour=000000&font_family=Inter&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="48"></a>
 
-Found a bug or have an idea? [Open an issue](https://github.com/train2128/Fixly-Offline/issues).
+Found a bug or have an idea? [Open an issue](https://github.com/train2128/Fixly-Ticket-Management/issues).
 
 ## License
 
