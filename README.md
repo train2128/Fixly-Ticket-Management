@@ -8,7 +8,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/train2128/Fixly-Ticket-Management?label=download&color=2ea44f)](https://github.com/train2128/Fixly-Ticket-Management/releases/latest)
 [![Linux](https://img.shields.io/badge/Linux-AppImage%20%7C%20tar.gz-1793D1?logo=linux&logoColor=white)](https://github.com/train2128/Fixly-Ticket-Management/releases/latest)
-[![Windows](https://img.shields.io/badge/Windows-coming%20soon-lightgrey?logo=windows&logoColor=white)](#windows)
+[![Windows](https://img.shields.io/badge/Windows-installer-0078D6?logo=windows&logoColor=white)](https://github.com/train2128/Fixly-Ticket-Management/releases/latest)
 [![Qt 6](https://img.shields.io/badge/Qt-6-41CD52?logo=qt&logoColor=white)](https://www.qt.io/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -94,7 +94,15 @@ for example Ubuntu 24.04, Linux Mint 22, Debian 13 and Fedora 39 or later. On an
 
 ### Windows
 
-A Windows version is coming soon.
+Download `Fixly-Ticket-Management-<version>-windows-x64-setup.exe` and run it. It installs for your user account,
+with no administrator rights needed, and adds Fixly to the Start menu. Everything it needs is included.
+
+It runs on 64-bit Windows 10 (version 1809 or newer) and Windows 11.
+
+The installer isn't code-signed, so Windows SmartScreen may warn you the first time. Click **More info → Run anyway**.
+You can check the download against `SHA256SUMS-<version>-windows.txt` on the Releases page.
+
+To update, run the newer installer over the old version. Updating or uninstalling doesn't touch your tickets.
 
 ## Getting started
 
@@ -111,6 +119,7 @@ Everything is in one folder:
 | System | Folder |
 |---|---|
 | Linux | `~/.local/share/Fixly/Ticket Management/` |
+| Windows | `%APPDATA%\Fixly\Ticket Management\` |
 
 - `fixly.db` is the database. `backups/` holds the automatic copies. You can open the folder from **Settings → Data & backups**.
 - **To restore a backup:** close Fixly, then copy a file from `backups/` over `fixly.db`.
@@ -119,6 +128,13 @@ Everything is in one folder:
 
   ```bash
   FIXLY_DATA_DIR=/media/usb/fixly ./Fixly-Ticket-Management-*-x86_64.AppImage
+  ```
+
+  On Windows, in PowerShell:
+
+  ```powershell
+  $env:FIXLY_DATA_DIR = "E:\fixly"
+  & "$env:LOCALAPPDATA\Programs\Fixly Ticket Management\fixly.exe"
   ```
 
 Only one copy of Fixly should use the same folder at a time.
@@ -141,6 +157,15 @@ cmake --build build -j
 `ctest --test-dir build` runs the smoke test: a whole repair, from receiving the device to pickup, through the
 built-in engine. `packaging/make-linux-release.sh` builds the AppImage and tar.gz into `dist/`.
 
+On Windows, install Qt 6 for MinGW with its MinGW, CMake and Ninja tools, and [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+This builds the app, runs the smoke test and puts the installer in `dist\`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\make-windows-release.ps1
+```
+
+If Qt isn't in `C:\Qt\6.11.3\mingw_64`, add `-QtDir <folder>`.
+
 ### How it's built
 
 This app comes from Fixly, a client–server app. Its server's code runs inside the app here
@@ -154,7 +179,7 @@ app/src/dialogs  new ticket and the small windows
 app/src/print    tags and repair reports
 app/src/kit      the shared look: styles, animations, dialogs, icons
 tests/           smoke test
-packaging/       Linux release script and desktop entry
+packaging/       Linux and Windows release scripts, desktop entry, installer script
 ```
 
 ## Support
